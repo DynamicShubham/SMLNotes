@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { allUnits } from "@/lib/content";
-import { getUnitProgress, getOverallProgress } from "@/lib/progress";
-import { getAllTopicIds } from "@/lib/content";
+import { getUnitProgress } from "@/lib/progress";
 import { ArrowRight, BookOpen, FlaskConical } from "lucide-react";
 
 const LAB_ITEMS = [
@@ -16,12 +15,6 @@ const LAB_ITEMS = [
 ];
 
 export default function HomePage() {
-  const [progress] = useState(() => {
-    if (typeof window === "undefined") return 0;
-    const ids = getAllTopicIds();
-    return getOverallProgress(ids).percentage;
-  });
-
   return (
     <div className="max-w-5xl mx-auto px-4 lg:px-8 py-8">
       {/* Hero */}

@@ -45,7 +45,7 @@ export default function TopNav({ onToggleSidebar, onOpenSearch }: TopNavProps) {
               ML
             </span>
             <span className="font-heading text-lg font-bold text-[var(--accent)]">
-              //
+              {"//"}
             </span>
             <span className="font-heading text-lg font-bold tracking-tight">
               NOTES
