@@ -1,0 +1,11 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico",
+  "/formulas/page": "/formulas",
+  "/lab/page": "/lab",
+  "/page": "/",
+  "/revision/page": "/revision",
+  "/unit/[unitId]/[topicId]/page": "/unit/[unitId]/[topicId]",
+  "/unit/[unitId]/page": "/unit/[unitId]"
+}

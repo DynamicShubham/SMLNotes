@@ -30,7 +30,7 @@ export default function BrutalSlider({
           {label}
         </label>
         {showValue && (
-          <span className="font-mono text-sm font-bold bg-[var(--accent)] px-2 py-0.5 border border-black">
+          <span className="font-mono text-sm font-bold bg-[var(--accent)] text-black px-2 py-0.5 border border-black">
             {valueLabel ? `${valueLabel}${value}` : value}
           </span>
         )}
@@ -42,9 +42,9 @@ export default function BrutalSlider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full h-2 appearance-none cursor-pointer border-2 border-black bg-white"
+        className="w-full h-2 appearance-none cursor-pointer border-2 border-black bg-white dark:bg-zinc-800"
         style={{
-          background: `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, #fff ${pct}%, #fff 100%)`,
+          background: `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--bg-subtle) ${pct}%, var(--bg-subtle) 100%)`,
         }}
       />
       <style jsx>{`

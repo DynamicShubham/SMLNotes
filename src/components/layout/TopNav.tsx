@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Search, Menu } from "lucide-react";
 import { getOverallProgress } from "@/lib/progress";
 import { getAllTopicIds } from "@/lib/content";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
   { href: "/unit/1", label: "UNIT 01" },
@@ -29,12 +30,12 @@ export default function TopNav({ onToggleSidebar, onOpenSearch }: TopNavProps) {
   });
 
   return (
-    <header className="sticky top-0 z-50 border-b-[3px] border-black bg-[var(--bg)]">
+    <header className="sticky top-0 z-50 border-b-[3px] border-black bg-[var(--bg)] transition-colors">
       <div className="flex h-14 items-center justify-between px-4 lg:px-6">
         <div className="flex items-center gap-4">
           <button
             onClick={onToggleSidebar}
-            className="lg:hidden flex items-center justify-center w-8 h-8 border-2 border-black hover:bg-black hover:text-[var(--bg)] transition-colors"
+            className="lg:hidden flex items-center justify-center w-8 h-8 border-2 border-black hover:bg-black hover:text-[var(--bg)] transition-colors cursor-pointer"
             aria-label="Toggle sidebar"
           >
             <Menu size={18} />
@@ -73,10 +74,12 @@ export default function TopNav({ onToggleSidebar, onOpenSearch }: TopNavProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
+
           <button
             onClick={onOpenSearch}
-            className="flex items-center gap-2 px-3 py-1.5 border-2 border-black text-xs font-heading font-semibold hover:bg-black hover:text-[var(--bg)] transition-colors"
+            className="flex items-center gap-2 px-3 py-1.5 border-2 border-black text-xs font-heading font-semibold hover:bg-black hover:text-[var(--bg)] transition-colors cursor-pointer"
             aria-label="Search"
           >
             <Search size={14} />

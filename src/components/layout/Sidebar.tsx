@@ -14,10 +14,10 @@ interface SidebarProps {
 function StatusIcon({ topicId }: { topicId: string }) {
   const status = getTopicStatus(topicId);
   if (status === "completed")
-    return <Check size={10} className="text-green-700" />;
+    return <Check size={10} className="text-green-600 dark:text-green-400 shrink-0" />;
   if (status === "in-progress")
-    return <Clock size={10} className="text-amber-600" />;
-  return <Circle size={10} className="text-gray-400" />;
+    return <Clock size={10} className="text-amber-600 dark:text-amber-400 shrink-0" />;
+  return <Circle size={10} className="text-gray-400 dark:text-gray-500 shrink-0" />;
 }
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
@@ -27,7 +27,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/40 z-40 lg:hidden"
           onClick={onClose}
         />
       )}
@@ -67,7 +67,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                         ${
                           isActive
                             ? "bg-black text-[var(--bg)] font-bold"
-                            : "hover:bg-black/5 text-gray-700"
+                            : "hover:bg-black/5 dark:hover:bg-white/10 text-gray-700 dark:text-gray-300"
                         }
                       `}
                     >

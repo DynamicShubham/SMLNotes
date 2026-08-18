@@ -1,24 +1,50 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
+/* ── Custom Variant for Dark Mode in Tailwind v4 ── */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *, .dark, .dark *));
+
 /* ── Design Tokens ── */
 :root {
   --bg: #F2F0EA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #E8E5DC;
   --fg: #000000;
+  --fg-muted: #555555;
+  --border-color: #000000;
   --accent: #E5FF00;
   --accent-dim: #c8e000;
   --border-w: 2px;
-  --border: var(--border-w) solid var(--fg);
-  --border-thick: 3px solid var(--fg);
-  --shadow: 4px 4px 0 var(--fg);
-  --shadow-sm: 2px 2px 0 var(--fg);
-  --shadow-hover: 2px 2px 0 var(--fg);
-  --shadow-active: 0 0 0 var(--fg);
+  --border: var(--border-w) solid var(--border-color);
+  --border-thick: 3px solid var(--border-color);
+  --shadow: 4px 4px 0 var(--border-color);
+  --shadow-sm: 2px 2px 0 var(--border-color);
+  --shadow-hover: 2px 2px 0 var(--border-color);
+  --shadow-active: 0 0 0 var(--border-color);
   --radius: 0px;
 
   --font-body: var(--font-geist-sans), "Inter", system-ui, sans-serif;
   --font-heading: "Space Grotesk", var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+
+.dark, [data-theme="dark"] {
+  --bg: #0C0D0E;
+  --bg-card: #151619;
+  --bg-subtle: #1F2126;
+  --fg: #F4F4F6;
+  --fg-muted: #9CA3AF;
+  --border-color: #F4F4F6;
+  --accent: #E5FF00;
+  --accent-dim: #c8e000;
+  --border: var(--border-w) solid var(--border-color);
+  --border-thick: 3px solid var(--border-color);
+  --shadow: 4px 4px 0 var(--border-color);
+  --shadow-sm: 2px 2px 0 var(--border-color);
+  --shadow-hover: 2px 2px 0 var(--border-color);
+  --shadow-active: 0 0 0 var(--border-color);
+  color-scheme: dark;
 }
 
 /* ── Tailwind v4 Theme Extension ── */
@@ -50,6 +76,7 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -91,7 +118,7 @@ a {
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: var(--shadow);
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
   user-select: none;
 }
 
@@ -120,7 +147,7 @@ a {
   padding: 0.625rem 1.25rem;
   border: var(--border);
   background-color: var(--accent);
-  color: var(--fg);
+  color: #000000;
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.875rem;
@@ -129,7 +156,7 @@ a {
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: var(--shadow);
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
   user-select: none;
 }
 
@@ -173,6 +200,122 @@ a {
   background-color: var(--bg);
 }
 
+/* ── Dark Mode Adaptations for Brutalist UI ── */
+.dark .border-black {
+  border-color: var(--fg) !important;
+}
+
+.dark .border-black\/10 {
+  border-color: rgba(244, 244, 246, 0.12) !important;
+}
+
+.dark .border-black\/20 {
+  border-color: rgba(244, 244, 246, 0.22) !important;
+}
+
+.dark .divide-black > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--fg) !important;
+}
+
+.dark .shadow-\[4px_4px_0_black\] {
+  box-shadow: 4px 4px 0 var(--fg) !important;
+}
+
+.dark .shadow-\[2px_2px_0_black\] {
+  box-shadow: 2px 2px 0 var(--fg) !important;
+}
+
+.dark .shadow-\[6px_6px_0_black\] {
+  box-shadow: 6px 6px 0 var(--fg) !important;
+}
+
+.dark .bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: var(--bg-subtle) !important;
+}
+
+.dark .bg-gray-200 {
+  background-color: #272a30 !important;
+}
+
+.dark .bg-gray-300 {
+  background-color: #353841 !important;
+}
+
+.dark .text-gray-400 {
+  color: #9CA3AF !important;
+}
+
+.dark .text-gray-500 {
+  color: #B0B7C3 !important;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-700 {
+  color: #D1D5DB !important;
+}
+
+.dark .bg-black:not(.text-\[var\(--accent\)\]) {
+  background-color: var(--fg) !important;
+  color: var(--bg) !important;
+}
+
+.dark .hover\:bg-black\/5:hover {
+  background-color: rgba(244, 244, 246, 0.08) !important;
+}
+
+.dark .hover\:bg-black:hover {
+  background-color: var(--fg) !important;
+  color: var(--bg) !important;
+}
+
+.dark .bg-\[\#F2F0EA\] {
+  background-color: var(--bg) !important;
+}
+
+.dark .bg-\[\#E5FF00\],
+.dark .bg-\[var\(--accent\)\],
+.dark .btn-brutal-accent {
+  background-color: var(--accent) !important;
+  color: #000000 !important;
+}
+
+.dark .btn-brutal-accent * {
+  color: #000000 !important;
+}
+
+/* ── SVG Charts Dark Mode Support ── */
+.dark svg line[stroke="black"],
+.dark svg line[stroke="#000"],
+.dark svg line[stroke="#000000"] {
+  stroke: var(--fg);
+}
+
+.dark svg path[stroke="black"],
+.dark svg path[stroke="#000"],
+.dark svg path[stroke="#000000"] {
+  stroke: var(--fg);
+}
+
+.dark svg text.fill-black,
+.dark svg text[fill="black"],
+.dark svg text[fill="#000"],
+.dark svg text[fill="#000000"] {
+  fill: var(--fg);
+}
+
+.dark svg rect[fill="white"] {
+  fill: var(--bg-card);
+}
+
+.dark svg circle[fill="white"] {
+  fill: var(--bg-card);
+}
+
 /* ── Scrollbar ── */
 ::-webkit-scrollbar {
   width: 8px;
@@ -189,7 +332,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #333;
+  background: var(--accent);
 }
 
 /* Firefox */
@@ -207,6 +350,7 @@ a {
 
 .katex {
   font-size: 1.05em;
+  color: inherit;
 }
 
 .katex-display > .katex {

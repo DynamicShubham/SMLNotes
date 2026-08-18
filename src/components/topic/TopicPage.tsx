@@ -17,9 +17,9 @@ interface TopicPageProps {
 }
 
 const STATUS_OPTIONS: { value: TopicStatus; label: string; color: string }[] = [
-  { value: "not-started", label: "NOT STARTED", color: "bg-gray-200" },
-  { value: "in-progress", label: "IN PROGRESS", color: "bg-yellow-300" },
-  { value: "completed", label: "COMPLETED", color: "bg-[var(--accent)]" },
+  { value: "not-started", label: "NOT STARTED", color: "bg-gray-200 dark:bg-zinc-800 text-gray-800 dark:text-zinc-200" },
+  { value: "in-progress", label: "IN PROGRESS", color: "bg-yellow-300 dark:bg-yellow-400 text-black" },
+  { value: "completed", label: "COMPLETED", color: "bg-[var(--accent)] text-black" },
 ];
 
 export default function TopicPage({
